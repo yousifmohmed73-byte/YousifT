@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALSTORE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#0c0b13;color:#fff;font-family:Cairo,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20}
+.logo{font-size:27px;font-weight:900;color:#ff365c;letter-spacing:2px}
+.logo span{color:#f5c65b}
+.container{max-width:900px;margin:auto;padding:20px}
+h1,h2{margin-top:12px}
+p{color:#aaa}
+.card{background:linear-gradient(145deg,#211925,#151522);border:1px solid #ffffff20;border-radius:20px;padding:20px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+button{border:0;padding:13px 18px;border-radius:12px;background:linear-gradient(100deg,#ff365c,#bd254f);color:white;font-weight:800;font-family:inherit;cursor:pointer}
+button.gold{background:linear-gradient(100deg,#f5c65b,#d99b30);color:#211500}
+button.dark{background:#292536}
+input,select,textarea{width:100%;padding:13px;margin:6px 0 14px;background:#100f19;color:white;border:1px solid #ffffff25;border-radius:10px;font-family:inherit}
+label{font-weight:700;font-size:14px}
+.page{display:none}.page.active{display:block}
+.service{cursor:pointer;transition:.2s}.service:hover{border-color:#ff365c;transform:translateY(-3px)}
+.price{color:#f5c65b;font-weight:900}
+.small{font-size:12px;color:#aaa}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;background:#352b19;color:#f5c65b}
+hr{border-color:#ffffff18}
+img.receipt{max-width:100%;max-height:250px;border-radius:12px;display:block;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px;border-bottom:1px solid #ffffff20;text-align:right}
+th{color:#f5c65b}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AL<span>STORE</span></div>
+ <span class="badge">YOUR DIGITAL STORE</span>
+</header>
+
+<div class="container">
+
+<section id="home" class="page active">
+ <div class="card">
+  <span class="badge">WELCOME TO ALSTORE</span>
+  <h1>كل خدماتك في مكان واحد 🔥</h1>
+  <p>شحن ألعاب وحسابات وخدمات إلكترونية وتعليمية.</p>
+  <button onclick="go('services')">استكشف الخدمات</button>
+ </div>
+ <div class="grid">
+  <div class="card service" onclick="go('services')">🎮 <h3>شحن الألعاب</h3><p>Free Fire وPUBG</p></div>
+  <div class="card service" onclick="go('services')">👑 <h3>حسابات الألعاب</h3><p>حسابات Free Fire</p></div>
+  <div class="card service" onclick="go('services')">💻 <h3>إنشاء المواقع</h3><p>مواقع ومتاجر إلكترونية</p></div>
+  <div class="card service" onclick="go('services')">🎓 <h3>منصة كيرو</h3><p>خدمات تعليمية</p></div>
+ </div>
+</section>
+
+<section id="services" class="page">
+ <button class="dark" onclick="go('home')">رجوع</button>
+ <h2>اختار الخدمة</h2>
+ <div class="grid">
+  <div class="card service" onclick="choose('شحن Free Fire')">💎 <h3>Free Fire</h3><p>شحن الجواهر</p></div>
+  <div class="card service" onclick="choose('شحن PUBG')">🔫 <h3>PUBG Mobile</h3><p>شحن الشدات</p></div>
+  <div class="card service" onclick="choose('شراء حساب Free Fire')">👑 <h3>حسابات Free Fire</h3><p>شراء حساب</p></div>
+  <div class="card service" onclick="choose('إنشاء موقع إلكتروني')">💻 <h3>إنشاء موقع</h3><p>تصميم متجر أو موقع</p></div>
+  <div class="card service" onclick="choose('إنشاء تطبيق إلكتروني')">📱 <h3>إنشاء تطبيق</h3><p>تصميم تطبيق</p></div>
+  <div class="card service" onclick="go('kiro')">🎓 <h3>منصة كيرو</h3><p>الأول والثاني الثانوي</p></div>
+ </div>
+</section>
+
+<section id="kiro" class="page">
+ <button class="dark" onclick="go('services')">رجوع</button>
+ <div class="card">
+  <h2>خدمات منصة كيرو 🎓</h2>
+  <label>الصف الدراسي</label>
+  <select id="grade"><option>الصف الأول الثانوي</option><option>الصف الثاني الثانوي</option></select>
+  <label>الخدمة</label>
+  <select id="subject"><option>الثقافة الإسلامية</option><option>Python</option><option>خدمات منصة كيرو الأخرى</option></select>
+  <label>تفاصيل الطلب</label>
+  <textarea id="details" placeholder="اكتب تفاصيل طلبك"></textarea>
+  <button onclick="choose('منصة كيرو - '+document.getElementById('grade').value+' - '+document.getElementById('subject').value)">متابعة للدفع</button>
+ </div>
+</section>
+
+<section id="payment" class="page">
+ <button class="dark" onclick="go('services')">رجوع</button>
+ <div class="card">
+  <h2>💳 تأكيد الدفع</h2>
+  <p>الخدمة المختارة: <strong id="chosenService" class="price"></strong></p>
+  <div class="card">
+   <p>حوّل المبلغ إلى رقم فودافون كاش التالي:</p>
+   <h2 class="price" dir="ltr">01035649512</h2>
+   <button class="gold" onclick="copyPayment()">نسخ رقم الدفع</button>
+  </div>
+  <p class="small">بعد التحويل، املأ البيانات التالية وارفع صورة الإيصال.</p>
+  <label>اسم العميل</label>
+  <input id="customer" placeholder="اسمك بالكامل">
+  <label>رقم هاتفك</label>
+  <input id="phone" type="tel" placeholder="رقم هاتفك">
+  <label>رقم الهاتف الذي تم التحويل منه</label>
+  <input id="sender" type="tel" placeholder="رقم المحفظة المحوّلة">
+  <label>الخدمة المطلوبة</label>
+  <input id="serviceName" readonly>
+  <label>المبلغ المحوّل بالجنيه</label>
+  <input id="amount" type="number" min="1" placeholder="المبلغ">
+  <label>رقم العملية</label>
+  <input id="transaction" placeholder="رقم العملية الموجود بالإيصال">
+  <label>صورة التحويل</label>
+  <input id="receipt" type="file" accept="image/*">
+  <p class="small">الصورة مطلوبة للتحقق من الدفع. لا ترسل بيانات سرية أو رمز OTP.</p>
+  <button onclick="submitPayment()">إرسال طلب التحقق</button>
+  <p id="paymentMessage"></p>
+ </div>
+</section>
+
+<section id="result" class="page">
+ <div class="card">
+  <h2>تم إرسال طلبك بنجاح ✅</h2>
+  <p>طلبك الآن قيد مراجعة المالك. احتفظ برقم الطلب لمتابعته.</p>
+  <h3 id="orderNumber" class="price"></h3>
+  <p>حالة الطلب: <span class="badge">قيد المراجعة</span></p>
+  <button onclick="go('home')">العودة للرئيسية</button>
+ </div>
+</section>
+
+<section id="admin" class="page">
+ <div class="card">
+  <h2>👑 لوحة تحكم ALSTORE</h2>
+  <div id="loginBox">
+   <label>كلمة مرور المالك</label>
+   <input id="adminPassword" type="password" placeholder="كلمة المرور">
+   <button onclick="adminLogin()">دخول</button>
+  </div>
+  <div id="dashboard" style="display:none">
+   <div class="actions">
+    <button class="gold" onclick="loadOrders()">تحديث الطلبات</button>
+    <button class="dark" onclick="adminLogout()">خروج</button>
+   </div>
+   <div id="orders"><p>اضغط تحديث الطلبات.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer style="text-align:center;padding:30px;color:#777">
+ ALSTORE © 2026
+ <p>واتساب: 01035649512</p>
+ <button class="dark" onclick="go('admin')">إدارة المتجر</button>
+</footer>
+</div>
+
+<script>
+let selectedService='';
+let adminToken='';
+
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+function choose(name){
+ selectedService=name;
+ document.getElementById('chosenService').textContent=name;
+ document.getElementById('serviceName').value=name;
+ go('payment');
+}
+function copyPayment(){
+ navigator.clipboard.writeText('01035649512');
+ alert('تم نسخ رقم فودافون كاش');
+}
+function fileBase64(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
+}
+async function submitPayment(){
+ const name=document.getElementById('customer').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const sender=document.getElementById('sender').value.trim();
+ const amount=Number(document.getElementById('amount').value);
+ const transaction=document.getElementById('transaction').value.trim();
+ const file=document.getElementById('receipt').files[0];
+ const msg=document.getElementById('paymentMessage');
+
+ if(!name||!phone||!sender||!amount||!transaction||!file){
+  alert('أكمل جميع البيانات وارفع صورة التحويل');return;
+ }
+ if(!/^01[0-2,5][0-9]{8}$/.test(phone)||!/^01[0-2,5][0-9]{8}$/.test(sender)){
+  alert('تأكد من أرقام الهاتف');return;
+ }
+ if(!file.type.startsWith('image/')||file.size>3*1024*1024){
+  alert('ارفع صورة فقط ويجب ألا يتجاوز حجمها 3 ميجابايت');return;
+ }
+ msg.textContent='جاري إرسال الطلب...';
+ try{
+  const image=await fileBase64(file);
+  const response=await fetch('/api/orders',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    name,phone,sender,service:selectedService,
+    amount,transaction,image,
+    imageName:file.name
+   })
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'تعذر إرسال الطلب');
+  document.getElementById('orderNumber').textContent='رقم الطلب: '+data.id;
+  go('result');
+ }catch(e){
+  msg.textContent=e.message+' — تأكد من إعداد الخادم وقاعدة البيانات.';
+ }
+}
+async function adminLogin(){
+ const password=document.getElementById('adminPassword').value;
+ try{
+  const r=await fetch('/api/orders?admin=1',{headers:{Authorization:'Bearer '+password}});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||'كلمة المرور غير صحيحة');
+  adminToken=password;
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('dashboard').style.display='block';
+  showOrders(d.orders);
+ }catch(e){alert(e.message)}
+}
+async function loadOrders(){
+ const r=await fetch('/api/orders?admin=1',{headers:{Authorization:'Bearer '+adminToken}});
+ const d=await r.json();
+ if(!r.ok){alert(d.error||'تعذر تحميل الطلبات');return}
+ showOrders(d.orders);
+}
+function showOrders(orders){
+ const root=document.getElementById('orders');
+ if(!orders.length){root.innerHTML='<p>لا توجد طلبات حتى الآن.</p>';return}
+ root.innerHTML='';
+ orders.forEach(o=>{
+  const card=document.createElement('div');
+  card.className='card';
+  const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  card.innerHTML=`
+   <h3>طلب رقم: ${safe(o.id)}</h3>
+   <p>الاسم: ${safe(o.name)}</p>
+   <p>هاتف العميل: ${safe(o.phone)}</p>
+   <p>رقم التحويل: ${safe(o.sender)}</p>
+   <p>الخدمة: ${safe(o.service)}</p>
+   <p>المبلغ: ${safe(o.amount)} جنيه</p>
+   <p>رقم العملية: ${safe(o.transaction)}</p>
+   <p>الحالة: <b>${safe(o.status)}</b></p>
+   ${o.receipt_url?`<a href="${safe(o.receipt_url)}" target="_blank" rel="noopener">عرض صورة التحويل</a>`:''}
+   <div class="actions" style="margin-top:12px">
+    <button class="gold" data-action="accepted">قبول الدفع</button>
+    <button class="dark" data-action="rejected">رفض الدفع</button>
+   </div>`;
+  card.querySelectorAll('button').forEach(b=>b.onclick=()=>updateStatus(o.id,b.dataset.action));
+  root.appendChild(card);
+ });
+}
+async function updateStatus(id,status){
+ const r=await fetch('/api/orders?id='+encodeURIComponent(id),{
+  method:'PATCH',
+  headers:{'Content-Type':'application/json','Authorization':'Bearer '+adminToken},
+  body:JSON.stringify({status})
+ });
+ const d=await r.json();
+ if(!r.ok){alert(d.error||'تعذر تحديث الحالة');return}
+ loadOrders();
+}
+function adminLogout(){
+ adminToken='';
+ document.getElementById('loginBox').style.display='block';
+ document.getElementById('dashboard').style.display='none';
+ document.getElementById('adminPassword').value='';
+}
+</script>
+</body>
+</html>
